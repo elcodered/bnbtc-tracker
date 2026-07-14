@@ -1,0 +1,8 @@
+<svg width="156" height="32" viewBox="0 0 156 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow" x="-20%" y="-45%" width="140%" height="190%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.7" flood-color="#00346f" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="148" height="23" rx="4" fill="#0076ff" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1" filter="url(#shadow)"/>
+</svg>

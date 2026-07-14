@@ -1,0 +1,21 @@
+services:
+  traccar:
+    image: traccar/traccar:6.14.5
+    container_name: traccar-local
+    restart: unless-stopped
+    ports:
+      - "8083:8082"
+      # ST-901L-X / H02 tracker protocol.
+      - "5013:5013"
+      - "5013:5013/udp"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8082/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 2m
+      retries: 5
+    volumes:
+      - ./runtime/conf:/opt/traccar/conf
+      - ./runtime/data:/opt/traccar/data
+      - ./runtime/logs:/opt/traccar/logs
+      - ./runtime/override:/opt/traccar/override

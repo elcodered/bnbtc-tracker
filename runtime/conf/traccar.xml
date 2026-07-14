@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM 'http://java.sun.com/dtd/properties.dtd'>
+<properties>
+
+    <entry key='database.driver'>org.h2.Driver</entry>
+    <entry key='database.url'>jdbc:h2:./data/database</entry>
+    <entry key='database.user'>sa</entry>
+    <entry key='database.password' />
+
+    <!-- Serve the complete customized web build mounted in the override folder. -->
+    <entry key='web.path'>./override</entry>
+
+    <!-- Keep override assets in a writable mounted folder. -->
+    <entry key='web.override'>./override</entry>
+
+    <!-- Revalidate the app shell and service worker so UI deployments appear immediately. -->
+    <entry key='web.cacheControl'>no-cache, must-revalidate</entry>
+
+    <!-- Acknowledge each H02 position so ST-901 devices do not retain reports. -->
+    <entry key='h02.ack'>true</entry>
+
+</properties>

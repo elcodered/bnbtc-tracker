@@ -348,7 +348,12 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
             position.set(Position.KEY_RESULT, parser.next());
         }
 
-        if (parser.hasNext() && parser.next().equals("V1")) {
+        String type = null;
+        if (parser.hasNext()) {
+            type = parser.next();
+        }
+
+        if ("V1".equals(type)) {
             sendResponse(channel, remoteAddress, id, "V1");
         } else if (AttributeUtil.lookup(
                 getCacheManager(), Keys.PROTOCOL_ACK.withPrefix(getProtocolName()), deviceSession.getDeviceId())) {
@@ -417,6 +422,19 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
             String[] values = parser.next().split(",");
             for (int i = 0; i < values.length; i++) {
                 position.set(Position.PREFIX_IO + (i + 1), values[i].trim());
+            }
+            if ("V8".equals(type) && values.length >= 8) {
+                String power = values[6].trim();
+                if (power.matches("\\d+")) {
+                    position.set(Position.KEY_POWER, Integer.parseInt(power) / 10.0);
+                }
+                String battery = values[7].trim();
+                if (battery.matches("\\d+")) {
+                    Integer batteryLevel = decodeBattery(Integer.parseInt(battery));
+                    if (batteryLevel != null) {
+                        position.set(Position.KEY_BATTERY_LEVEL, batteryLevel);
+                    }
+                }
             }
         }
 

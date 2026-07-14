@@ -12,3 +12,7 @@ out
 build
 .vscode
 bin
+/runtime/data/
+/runtime/logs/
+/runtime/override/
+/traccar-web/.env

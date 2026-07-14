@@ -1,0 +1,8 @@
+<svg width="156" height="32" viewBox="0 0 156 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow" x="-30%" y="-60%" width="160%" height="220%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#00dc23" flood-opacity="0.9"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="148" height="23" rx="4" fill="#04be21" stroke="#54f66a" stroke-width="1" filter="url(#glow)"/>
+</svg>

@@ -1,0 +1,134 @@
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: #163941;
+  background: #f7f4ea;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#root > main:has(> div:nth-child(2) form) {
+  min-height: 100%;
+  background: #f7f4ea;
+}
+
+#root > main:has(> div:nth-child(2) form) > div:first-child {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(242, 189, 88, 0.38), transparent 26rem),
+    linear-gradient(135deg, #0d3540 0%, #155464 54%, #0e313a 100%);
+}
+
+#root > main:has(> div:nth-child(2) form) > div:first-child::before,
+#root > main:has(> div:nth-child(2) form) > div:first-child::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(247, 244, 234, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#root > main:has(> div:nth-child(2) form) > div:first-child::before {
+  width: 38rem;
+  height: 38rem;
+  right: -16rem;
+  bottom: -15rem;
+}
+
+#root > main:has(> div:nth-child(2) form) > div:first-child::after {
+  width: 22rem;
+  height: 22rem;
+  left: -12rem;
+  top: -10rem;
+}
+
+#root > main:has(> div:nth-child(2) form) > div:first-child img {
+  position: relative;
+  z-index: 1;
+  width: min(78%, 420px) !important;
+  max-width: 420px !important;
+  max-height: none !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+#root > main:has(> div:nth-child(2) form) > div:nth-child(2) {
+  background: #f7f4ea;
+  box-shadow: none !important;
+}
+
+#root > main:has(> div:nth-child(2) form) > div:nth-child(2) form {
+  box-sizing: border-box;
+  max-width: 460px !important;
+  padding: 3.5rem !important;
+  border: 1px solid #d9d2c3;
+  border-radius: 18px;
+  background: #fffdf8;
+  box-shadow: 0 22px 60px rgba(18, 59, 69, 0.12);
+}
+
+#root > main:has(> div:nth-child(2) form) > div:nth-child(2) form::before {
+  display: block;
+  margin-bottom: 2rem;
+  color: #123b45;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  content: "Welcome back";
+}
+
+#root > main:has(> div:nth-child(2) form) > div:nth-child(2) form::after {
+  display: block;
+  margin-top: 1.7rem;
+  color: #788382;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  content: "Secure fleet operations portal";
+}
+
+#root > main:has(> div:nth-child(2) form) .MuiButton-containedSecondary {
+  min-height: 48px;
+  border-radius: 10px;
+  background: #d89a32 !important;
+  color: #173943 !important;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+#root > main:has(> div:nth-child(2) form) .MuiButton-containedSecondary:hover {
+  background: #efb64f !important;
+}
+
+#root > main:has(> div:nth-child(2) form) .MuiButton-containedSecondary.Mui-disabled {
+  background: #e6e1d7 !important;
+  color: #7b8583 !important;
+}
+
+@media (max-width: 899px) {
+  #root > main:has(> div:nth-child(2) form) > div:nth-child(2) form {
+    margin: 1.5rem;
+    padding: 2.25rem !important;
+  }
+}
+
+@media print {
+  * {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
